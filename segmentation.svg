@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" height="380" viewBox="0 0 500 380">
+<defs>
+<linearGradient id="pane" x2="0.75" y2="1"><stop stop-color="#213d75"/><stop offset="1" stop-color="#0b1c39"/></linearGradient>
+<linearGradient id="mask" x2="0.42" y2="1"><stop stop-color="#a7edff"/><stop offset="1" stop-color="#227bfb"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0h14" stroke="#80baff" opacity=".3" fill="none"/></pattern>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#b7f4ff"/></pattern>
+<path id="blob" d="M-47 5C-47-17-29-30-17-46S17-64 33-52 39-29 49-13 67 19 48 37 3 63-17 54-47 28-47 5Z"/>
+<g id="plate"><rect x="-98" y="-106" width="196" height="212" rx="10" fill="url(#pane)" stroke="#5199fa" stroke-width="1.3"/><rect x="-98" y="-106" width="196" height="212" rx="10" fill="url(#grid)"/>
+<path d="M-84-73v-18h18m-18 164v18h18m150-164v-18H66m18 164v18H66" stroke="#B6e9ff" fill="none" stroke-width="2"/></g>
+<g id="rings" fill="none" stroke="#55a6ff"><use xlink:href="#blob"/><use xlink:href="#blob" transform="scale(1.18)"/><use xlink:href="#blob" transform="scale(1.38)"/><use xlink:href="#blob" transform="scale(1.56)"/><use xlink:href="#blob" transform="scale(.8)"/><use xlink:href="#blob" transform="scale(.64)"/><use xlink:href="#blob" transform="scale(.43)"/></g>
+</defs>
+<g transform="translate(250 190) scale(.915)">
+<g stroke="#6eafff" opacity=".55" stroke-dasharray="3 5"><path d="M-198-73 48-169M-176 161 199 54M-195 95l94 64 301-113"/></g>
+<g transform="matrix(.85 .42 0 1 115 -44)" opacity=".85"><use xlink:href="#plate"/><use xlink:href="#rings"/></g>
+<g transform="matrix(.85 .42 0 1 0 0)"><use xlink:href="#plate"/><use xlink:href="#rings" opacity=".5"/><rect x="-51" y="-61" width="112" height="121" fill="#377af740" stroke="#7be1ff" stroke-width="2"/></g>
+<g transform="matrix(.85 .42 0 1 -115 44)"><use xlink:href="#plate"/><use xlink:href="#blob" fill="url(#mask)" stroke="#b8f3ff" stroke-width="2"/><use xlink:href="#blob" fill="url(#dots)" opacity=".66"/></g>
+</g></svg>
