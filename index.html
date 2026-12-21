@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://gokzz-glitch.github.io/PORTFOLIO/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="portfolio.css?v=2">
 <script src="knot.js" defer></script>
 </head>
 <body id="hero">
@@ -38,7 +38,7 @@
 <div class="eyebrow">AI &amp; ML undergraduate</div>
 <h1 id="name">Gokul R<span>.</span></h1>
 <p class="focus">Computer vision &amp; robotics</p>
-<p class="bio">I’m a third-year computer science student at Easwari Engineering College in Chennai. I study how vision models track objects in video and guide robots in motion.</p>
+<p class="bio">I’m a third-year computer science student at Easwari Engineering College, Chennai. I lead development on ChakraModel and build systems that use camera data to guide robots and detect road hazards offline.</p>
 <div class="actions">
 <a class="btn primary" href="#research">Explore research <svg aria-hidden="true"><use href="#down"/></svg></a>
 <div class="social">
@@ -67,47 +67,110 @@
 <div class="copy"><div class="meta">Lead developer <i></i> 2026 – present</div>
 <h3>ChakraModel</h3>
 <p class="sub">Polyp detection and segmentation in colonoscopy video</p>
-<p>A detection can disappear for a frame when the camera moves. I built a video pipeline that smooths confidence scores and briefly retains the last bounding box to reduce flicker.</p>
-<p>I also compared how well segmentation models outline polyps across datasets, including Kvasir-SEG and CVC-ClinicDB. I measured mask overlap with Dice and IoU, and pixel error with MAE.</p>
+<p>When camera motion interrupts a detection, the box around a polyp can flicker. I smoothed confidence scores and held the last box for up to eight frames to bridge short gaps.</p>
+<p>I compared six U-Net variants and a vision transformer on polyp segmentation. I used Dice and IoU to measure mask overlap and mean absolute error to track pixel-level differences.</p>
 <div class="links"><a href="https://github.com/Gokzz-glitch/chakramodel">Repository</a><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/src/infer_stream.py">Video pipeline</a><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/src/metrics/seg_metrics.py">Metrics code</a></div>
 </div></article>
+<details class="methods">
+<summary><span>Research methods</span><small>GPU training, evaluation and uncertainty</small></summary>
+<dl>
+<div><dt><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/src/run_all_combos.py">GPU training</a></dt><dd>I used mixed precision and accumulated gradients across batches to train models on a GPU with 4 GB of memory.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/src/benchmark_cross_dataset.py">Dataset comparisons</a></dt><dd>I compared predictions on Kvasir-SEG and CVC-ClinicDB. My <a href="https://github.com/Gokzz-glitch/colonoscopy-ai-guide/blob/master/pages/08-benchmark-integrity.html">benchmark review</a> explains how similar frames from one video can inflate test scores.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/notebooks/Combo6_ChakraTransformer.ipynb">ChakraTransformer</a></dt><dd>I explored how a transformer reconstructs a full-resolution mask and how a separate calibration set can help estimate uncertainty.</dd></div>
+<div><dt>Research context</dt><dd>I reviewed 58 papers and seven commercial detection systems. I also documented detection, tracking and segmentation methods for the team’s patent work.</dd></div>
+</dl>
+</details>
 </section>
 <section id="projects" class="wrap block">
 <h2>Selected projects</h2>
 <div class="projects">
 <article><svg class="diagram" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42h26M9 42l4-8m11 8-4-8M12 30 6 16m13 13-6-14m4-5 15 6M15 15l15 6m7-1 5 8-4 6m-5-12-4 7 4 5"/><circle cx="16" cy="32" r="4"/><circle cx="11" cy="11" r="5"/><circle cx="34" cy="18" r="3.5"/></svg>
 <h3>Vision-guided robotic arm</h3>
-<p>I combined camera features from ResNet-18 with joint positions and velocities to guide a simulated seven-axis arm towards random targets. I varied the camera angle and joint damping to test the controller.</p>
+<p>I fused ResNet-18 camera features with joint positions and velocities to guide a simulated seven-axis arm towards targets. I varied camera angles and joint damping to test the controller.</p>
 <div class="tech">PyBullet · PyTorch · PPO</div>
 <div class="links"><a href="https://github.com/Gokzz-glitch/vision-guided-rl-robotic-arm">Repository</a><a href="https://github.com/Gokzz-glitch/vision-guided-rl-robotic-arm/blob/master/src/multimodal_policy.py">Policy</a></div>
 </article>
 <article><svg class="diagram" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 41 16 8m29 33L32 8M24 40v-8m0-21V7m0 16v-5M4 26H1m43 0h3M5 18H2m41 0h3M8 10H5m35 0h3"/></svg>
 <h3>SmartSalai</h3>
-<p>For the IIT Madras CoERS Hackathon, I worked on road-hazard alerts that can travel without a cloud connection. A local benchmark measures how long an alert takes to reach a client and return an acknowledgement.</p>
+<p>For the IIT Madras CoERS Hackathon, I worked on offline road-hazard alerts. A local benchmark times each alert from the event bus to a client and back.</p>
 <div class="tech">Python · WebSockets · SQLite</div>
 <div class="links"><a href="https://github.com/Gokzz-glitch/NLP">Repository</a><a href="https://github.com/Gokzz-glitch/NLP/blob/main/scripts/benchmark_alert_bridge_latency.py">Benchmark</a></div>
 </article>
 <article><svg class="diagram" viewBox="0 0 48 48" aria-hidden="true"><path d="m16 15 5-8h6l5 8v10H16ZM13 25h22m-18 0L8 37m23-12 9 12M5 37h7m24 0h7M20 26l-2 5h12l-2-5m-4 4v12m-4-7v4m8-4v4M16 18h16"/></svg>
 <h3>LunarLander</h3>
-<p>I implemented proximal policy optimisation in PyTorch to study how an agent learns to land using discrete or continuous thrust. A second implementation uses Stable-Baselines3 for comparison.</p>
+<p>I implemented proximal policy optimisation (PPO) in PyTorch for discrete and continuous thrust control, then built a Stable-Baselines3 version for comparison.</p>
 <div class="tech">Gymnasium · PyTorch · PPO</div>
 <div class="links"><a href="https://github.com/Gokzz-glitch/rl-lunarlander-ppo">Repository</a><a href="https://github.com/Gokzz-glitch/rl-lunarlander-ppo/blob/master/src/custom_ppo.py">PPO code</a></div>
 </article></div>
+<div class="more-head"><h3>More projects</h3><a href="https://github.com/Gokzz-glitch?tab=repositories">All repositories ↗</a></div>
+<div class="catalog">
+<details>
+<summary><span>Healthcare AI</span><small>CHAKRA OS, Voice HUD, ChakraPulse and related work</small></summary>
+<dl>
+<div><dt><a href="https://github.com/Gokzz-glitch/chakra-os">CHAKRA OS</a></dt><dd>A Docker-based prototype for reviewing endoscopy reports and auditing quality measures with fictional cases.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/chakra-voice-hud">CHAKRA Voice HUD</a></dt><dd>A hands-free simulator for recording and replaying spoken observations during a mock procedure.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/Chakra-pulse">ChakraPulse</a></dt><dd>A telemetry backend for tracking blood shipments, built with FastAPI, PostgreSQL and Docker.</dd></div>
+<div><dt>PolypNet-3D and PulseAI</dt><dd>Earlier experiments in locating polyps in video and building a web interface for healthcare models.</dd></div>
+<div><dt>Fetal heart imaging</dt><dd>Early research into identifying congenital heart defects in fetal ultrasound images.</dd></div>
+</dl></details>
+<details>
+<summary><span>Robotics and edge AI</span><small>ZeroWasteX, AgriMate, LeafLens and embedded systems</small></summary>
+<dl>
+<div><dt><a href="https://github.com/Gokzz-glitch/zerowastex">ZeroWasteX</a></dt><dd>An interactive smart-bin demonstration showing how a robotic arm, camera and sensors could sort individual waste items.</dd></div>
+<div><dt>AgriMate</dt><dd>A farming prototype that brings crop images, weather information and market prices into one interface.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/leaflens">LeafLens</a></dt><dd>A research plan for checking photo quality and flagging visible crop stress on a phone without a network connection.</dd></div>
+<div><dt>Embedded systems</dt><dd>A Raspberry Pi voice assistant and a microcontroller-based robotic arm with servo control and sensor inputs.</dd></div>
+</dl></details>
+<details>
+<summary><span>Language and learning</span><small>ACTEE, temporal NLP, neural networks and vision</small></summary>
+<dl>
+<div><dt>ACTEE</dt><dd>A Python NLP project for finding requirements in institutional regulations and organising them for compliance review.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/research">Temporal NLP</a></dt><dd>A prototype that puts messages, emails and ledger entries in chronological order to help a reviewer trace a payment dispute.</dd></div>
+<div><dt>Language experiments</dt><dd>Tokenisation, sentiment analysis and text classification with Python and transformer models.</dd></div>
+<div><dt>Neural networks</dt><dd>Coursework on fully connected, convolutional and recurrent networks, including experiments in traffic signal recognition, face detection and stock price prediction.</dd></div>
+</dl></details>
+<details>
+<summary><span>Software engineering</span><small>Academic workflows, web applications and security</small></summary>
+<dl>
+<div><dt><a href="https://github.com/Gokzz-glitch/Digital-Academic-Document-Workflow-System">Academic documents</a></dt><dd>A local web application that routes student certificate requests through faculty and administrative approvals.</dd></div>
+<div><dt>RTS Wedding</dt><dd>A responsive invitation site with RSVP and countdown features, deployed on Netlify.</dd></div>
+<div><dt>Security projects</dt><dd>A Go-based vulnerability scanner project and Sentinel, an early React Native concept for monitoring security alerts.</dd></div>
+</dl></details>
+</div>
 </section>
 <section id="background" class="wrap block">
 <h2>Background</h2>
-<div class="row"><h3>Education</h3><div><h4>B.E. in Computer Science and Engineering</h4><p>Artificial Intelligence and Machine Learning<br>Easwari Engineering College, Chennai · 2024 – 2028 (expected)</p></div></div>
-<div class="row" id="skills"><h3>Technical skills</h3><div><p><strong>Programming</strong> Python, Java, SQL, TypeScript</p><p><strong>Vision and learning</strong> PyTorch, TensorFlow, OpenCV, PyBullet</p><p><strong>Systems</strong> Linux, Git, Docker, FastAPI, PostgreSQL</p></div></div>
-<div class="row" id="achievements"><h3>Recognition</h3><div>
-<p><strong>ZeAI Soft Made In India Hackathon</strong> Healthcare domain winner for AI-assisted colonoscopy, October 2026.</p>
-<p><strong>Triwizardathon 1.0</strong> Qualified for the final round at the Microsoft office in Gurugram, August 2025.</p>
+<div class="row"><h3>Education</h3><div><h4>B.E. in Computer Science and Engineering</h4>
+<p>Artificial Intelligence and Machine Learning · CGPA 7.9/10<br>Easwari Engineering College, Chennai · 2024 – 2028 (expected)</p>
+<p>Coursework includes data structures and algorithms, operating systems and natural language processing.</p></div></div>
+<div class="row" id="skills"><h3>Technical skills</h3><div class="skill-list">
+<p><strong>Languages</strong> Python, Java, SQL, TypeScript, JavaScript and Go</p>
+<p><strong>AI and vision</strong> PyTorch, TensorFlow, OpenCV, YOLOv8, U-Net and transformers</p>
+<p><strong>Robotics</strong> PyBullet, Gymnasium, PPO, Raspberry Pi, Arduino and sensors</p>
+<p><strong>Web and data</strong> React, Next.js, Node.js, FastAPI, PostgreSQL and Supabase</p>
+<p><strong>Infrastructure</strong> Linux, Git, Docker, CI/CD and GPU notebooks</p>
 </div></div>
-<div class="row" id="gallery"><h3>Certifications</h3><div class="links certs"><a href="nptel_hci_certificate.pdf">Human-Computer Interaction <small>NPTEL · 93% · Elite + Gold</small></a><a href="nptel_iiot_certificate.pdf">Industry 4.0 and Industrial IoT <small>NPTEL · 82% · Elite + Silver</small></a></div></div>
-<div class="row"><h3>Leadership</h3><div><h4>President, Leo Club</h4><p>Easwari Engineering College · June 2025 – March 2026</p><p>I coordinated student volunteers for community events and managed the club’s event budgets.</p></div></div>
+<div class="row" id="achievements"><h3>Awards and competitions</h3><div>
+<ul class="honours">
+<li><span>ZeAI Soft Made In India Hackathon</span><span>Healthcare domain winner · 2026</span></li>
+<li><span>Smart India Hackathon</span><span>Finalist · 2026</span></li>
+<li><a href="TRIWIZATHON-MICROSOFT.jpg" aria-label="Triwizardathon 1.0 finalist qualification certificate">Triwizardathon 1.0</a><span>Final round qualifier · 2025</span></li>
+<li><a href="CHEMSTATRT.jpg" aria-label="CHEMSTAR second prize certificate">CHEMSTAR Talent Exam</a><span>Second prize · 2025</span></li>
+<li><span>Coding Gambit</span><span>Winner</span></li>
+</ul>
+<details class="events"><summary><span>Other competitions</span></summary>
+<p>I qualified for PharmonIQuest 2026 and the Vishwakarma Awards. I was a prototyper at Google Buildathon and took part in TRIGENIX-26, IBS Hack for Good and Startup Peravai’s PitchPerfect.</p></details>
+</div></div>
+<div class="row" id="gallery"><h3>Certifications</h3><div>
+<div class="links certs"><a href="nptel_hci_certificate.pdf">Human-Computer Interaction <small>NPTEL · 93% · Elite + Gold</small></a><a href="nptel_iiot_certificate.pdf">Industry 4.0 and Industrial IoT <small>NPTEL · 82% · Elite + Silver</small></a></div>
+<p class="cisco"><strong>Cisco Networking Academy</strong> Network Addressing and AI Fundamentals</p>
+</div></div>
+<div class="row"><h3>Leadership and outreach</h3><div><h4>President, Leo Club</h4><p>Easwari Engineering College · June 2025 – March 2026</p><p>I organised community service and campus outreach with student volunteers and managed event budgets.</p><p><strong>Robotics showcase</strong> I demonstrated how microcontrollers and servos move a robotic arm at a campus exhibition in 2025.</p></div></div>
 </section>
 </main>
 <footer id="contact"><div class="wrap">
 <h2>Get in touch</h2>
+<p class="reach">I’m open to research internships and collaborations in computer vision, robotics and scientific computing. I speak English and Tamil.</p>
 <a class="email" href="mailto:gokulrajasekar324@gmail.com">gokulrajasekar324@gmail.com <svg aria-hidden="true"><use href="#up"/></svg></a>
 <div class="foot"><div class="links"><a href="https://github.com/Gokzz-glitch">GitHub</a><a href="https://www.linkedin.com/in/gokul6om4/">LinkedIn</a><a href="Gokul_R_Resume.pdf">View CV</a></div><a href="#hero">Back to top ↑</a></div>
 </div></footer>
