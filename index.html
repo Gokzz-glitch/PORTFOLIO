@@ -69,6 +69,8 @@
 <p class="sub">Polyp detection and segmentation in colonoscopy video</p>
 <p>When camera motion interrupts a detection, the box around a polyp can flicker. I smoothed confidence scores and held the last box for up to eight frames to bridge short gaps.</p>
 <p>I compared six U-Net variants and a vision transformer on polyp segmentation. I used Dice and IoU to measure mask overlap and mean absolute error to track pixel-level differences.</p>
+<p>The CHAKRA workflow pairs AI-assisted polyp detection and segmentation with the CHAKRA Voice HUD for hands-free clinical documentation.</p>
+<div class="tech">YOLOv8 · ViT · PraNet · SAM-HQ · MedGemma · Gemini · Google Cloud Run · BigQuery</div>
 <div class="links"><a href="https://github.com/Gokzz-glitch/chakramodel">Repository</a><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/src/infer_stream.py">Video pipeline</a><a href="https://github.com/Gokzz-glitch/chakramodel/blob/main/src/metrics/seg_metrics.py">Metrics code</a></div>
 </div></article>
 <details class="methods">
@@ -91,9 +93,9 @@
 <div class="links"><a href="https://github.com/Gokzz-glitch/vision-guided-rl-robotic-arm">Repository</a><a href="https://github.com/Gokzz-glitch/vision-guided-rl-robotic-arm/blob/master/src/multimodal_policy.py">Policy</a></div>
 </article>
 <article><svg class="diagram" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 41 16 8m29 33L32 8M24 40v-8m0-21V7m0 16v-5M4 26H1m43 0h3M5 18H2m41 0h3M8 10H5m35 0h3"/></svg>
-<h3>SmartSalai</h3>
-<p>For the IIT Madras CoERS Hackathon, I worked on offline road-hazard alerts. A local benchmark times each alert from the event bus to a client and back.</p>
-<div class="tech">Python · WebSockets · SQLite</div>
+<h3>SmartSalai Edge-Sentinel</h3>
+<p>An offline-first edge computer-vision and V2X platform for detecting road hazards. A local benchmark times each alert from the event bus to a client and back.</p>
+<div class="tech">Edge computer vision · V2X · Python · WebSockets · SQLite</div>
 <div class="links"><a href="https://github.com/Gokzz-glitch/NLP">Repository</a><a href="https://github.com/Gokzz-glitch/NLP/blob/main/scripts/benchmark_alert_bridge_latency.py">Benchmark</a></div>
 </article>
 <article><svg class="diagram" viewBox="0 0 48 48" aria-hidden="true"><path d="m16 15 5-8h6l5 8v10H16ZM13 25h22m-18 0L8 37m23-12 9 12M5 37h7m24 0h7M20 26l-2 5h12l-2-5m-4 4v12m-4-7v4m8-4v4M16 18h16"/></svg>
@@ -105,25 +107,27 @@
 <div class="more-head"><h3>More projects</h3><a href="https://github.com/Gokzz-glitch?tab=repositories">All repositories ↗</a></div>
 <div class="catalog">
 <details>
-<summary><span>Healthcare AI</span><small>CHAKRA OS, Voice HUD, ChakraPulse and related work</small></summary>
+<summary><span>Healthcare AI</span><small>CHAKRA OS, Voice HUD, Chakra-Pulse and related work</small></summary>
 <dl>
 <div><dt><a href="https://github.com/Gokzz-glitch/chakra-os">CHAKRA OS</a></dt><dd>A Docker-based prototype for reviewing endoscopy reports and auditing quality measures with fictional cases.</dd></div>
-<div><dt><a href="https://github.com/Gokzz-glitch/chakra-voice-hud">CHAKRA Voice HUD</a></dt><dd>A hands-free simulator for recording and replaying spoken observations during a mock procedure.</dd></div>
-<div><dt><a href="https://github.com/Gokzz-glitch/Chakra-pulse">ChakraPulse</a></dt><dd>A telemetry backend for tracking blood shipments, built with FastAPI, PostgreSQL and Docker.</dd></div>
-<div><dt>PolypNet-3D and PulseAI</dt><dd>Earlier experiments in locating polyps in video and building a web interface for healthcare models.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/chakra-voice-hud">CHAKRA Voice HUD</a></dt><dd>Hands-free voice clinical documentation for endoscopy workflows, paired with ChakraModel’s AI-assisted colonoscopy polyp detection and segmentation.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/Chakra-pulse">Chakra-Pulse</a></dt><dd>A cyber-physical blood logistics and immunohematology clinical decision-support prototype.</dd></div>
+<div><dt>PulseAI</dt><dd>A three-tier cardiac arrhythmia triage system combining HCTG-Net, a 1D-CNN and ESP32/ECG hardware.</dd></div>
+<div><dt>PolypNet-3D</dt><dd>An earlier experiment in locating polyps in colonoscopy video.</dd></div>
 <div><dt>Fetal heart imaging</dt><dd>Early research into identifying congenital heart defects in fetal ultrasound images.</dd></div>
 </dl></details>
 <details>
-<summary><span>Robotics and edge AI</span><small>ZeroWasteX, AgriMate, LeafLens and embedded systems</small></summary>
+<summary><span>Robotics and edge AI</span><small>Zer0wasteX, AgriMate, LeafLens and embedded systems</small></summary>
 <dl>
-<div><dt><a href="https://github.com/Gokzz-glitch/zerowastex">ZeroWasteX</a></dt><dd>An interactive smart-bin demonstration showing how a robotic arm, camera and sensors could sort individual waste items.</dd></div>
-<div><dt>AgriMate</dt><dd>A farming prototype that brings crop images, weather information and market prices into one interface.</dd></div>
+<div><dt><a href="https://github.com/Gokzz-glitch/zerowastex">Zer0wasteX</a></dt><dd>An automated industrial-scale waste segregation plant using computer vision and edge AI.</dd></div>
+<div><dt>AgriMate</dt><dd>An offline-first agricultural decision-support app that uses OCR to read Soil Health Cards.</dd></div>
 <div><dt><a href="https://github.com/Gokzz-glitch/leaflens">LeafLens</a></dt><dd>A research plan for checking photo quality and flagging visible crop stress on a phone without a network connection.</dd></div>
 <div><dt>Embedded systems</dt><dd>A Raspberry Pi voice assistant and a microcontroller-based robotic arm with servo control and sensor inputs.</dd></div>
 </dl></details>
 <details>
 <summary><span>Language and learning</span><small>ACTEE, temporal NLP, neural networks and vision</small></summary>
 <dl>
+<div><dt>PageProof</dt><dd>An authorized course-unit Q&amp;A platform with Tamil–English answers and citation navigation.</dd></div>
 <div><dt>ACTEE</dt><dd>A Python NLP project for finding requirements in institutional regulations and organising them for compliance review.</dd></div>
 <div><dt><a href="https://github.com/Gokzz-glitch/research">Temporal NLP</a></dt><dd>A prototype that puts messages, emails and ledger entries in chronological order to help a reviewer trace a payment dispute.</dd></div>
 <div><dt>Language experiments</dt><dd>Tokenisation, sentiment analysis and text classification with Python and transformer models.</dd></div>
@@ -140,8 +144,8 @@
 </section>
 <section id="background" class="wrap block">
 <h2>Background</h2>
-<div class="row"><h3>Education</h3><div><h4>B.E. in Computer Science and Engineering</h4>
-<p>Artificial Intelligence and Machine Learning · CGPA 7.9/10<br>Easwari Engineering College, Chennai · 2024 – 2028 (expected)</p>
+<div class="row"><h3>Education</h3><div><h4>3rd-year B.Tech in Computer Science and Engineering</h4>
+<p>Artificial Intelligence and Machine Learning · CGPA 7.9/10<br>SRM Easwari Engineering College, Ramapuram, Chennai · 2024 – 2028 (expected)</p>
 <p>Coursework includes data structures and algorithms, operating systems and natural language processing.</p></div></div>
 <div class="row" id="skills"><h3>Technical skills</h3><div class="skill-list">
 <p><strong>Languages</strong> Python, Java, SQL, TypeScript, JavaScript and Go</p>
@@ -152,20 +156,25 @@
 </div></div>
 <div class="row" id="achievements"><h3>Awards and competitions</h3><div>
 <ul class="honours">
-<li><span>ZeAI Soft Made In India Hackathon</span><span>Healthcare domain winner · 2026</span></li>
+<li><span>Startup Buildathon India 2026</span><span>Chennai City Buildathon · Google DeepMind &amp; Cloud</span></li>
+<li><span>Scaler × Wispr Flow “India Runs on Voice” Hackathon</span><span>Participant</span></li>
+<li><span>ZeAI Soft Hackathon</span><span>Finalist · Healthcare Tech Domain Prize</span></li>
 <li><span>Smart India Hackathon</span><span>Finalist · 2026</span></li>
-<li><a href="TRIWIZATHON-MICROSOFT.jpg" aria-label="Triwizardathon 1.0 finalist qualification certificate">Triwizardathon 1.0</a><span>Final round qualifier · 2025</span></li>
+<li><span>TRIGENIX-26</span><span>National Hackathon finalist · PulseAI</span></li>
+<li><a href="TRIWIZATHON-MICROSOFT.jpg" aria-label="Triwizardathon 1.0 grand finals finalist certificate">Triwizardathon 1.0</a><span>Grand Finals finalist · Microsoft MLSA</span></li>
 <li><a href="CHEMSTATRT.jpg" aria-label="CHEMSTAR second prize certificate">CHEMSTAR Talent Exam</a><span>Second prize · 2025</span></li>
 <li><span>Coding Gambit</span><span>Winner</span></li>
 </ul>
 <details class="events"><summary><span>Other competitions</span></summary>
-<p>I qualified for PharmonIQuest 2026 and the Vishwakarma Awards. I was a prototyper at Google Buildathon and took part in TRIGENIX-26, IBS Hack for Good and Startup Peravai’s PitchPerfect.</p></details>
+<p>I qualified for PharmonIQuest 2026 and the Vishwakarma Awards. I also took part in IBS Hack for Good and Startup Peravai’s PitchPerfect.</p></details>
 </div></div>
 <div class="row" id="gallery"><h3>Certifications</h3><div>
 <div class="links certs"><a href="nptel_hci_certificate.pdf">Human-Computer Interaction <small>NPTEL · 93% · Elite + Gold</small></a><a href="nptel_iiot_certificate.pdf">Industry 4.0 and Industrial IoT <small>NPTEL · 82% · Elite + Silver</small></a></div>
+<p><strong>AWS Certified Machine Learning Engineer – Associate</strong> Dec 2026</p>
+<p><strong>NPTEL Certification in Management Information System</strong> Oct 2026</p>
 <p class="cisco"><strong>Cisco Networking Academy</strong> Network Addressing and AI Fundamentals</p>
 </div></div>
-<div class="row"><h3>Leadership and outreach</h3><div><h4>President, Leo Club</h4><p>Easwari Engineering College · June 2025 – March 2026</p><p>I organised community service and campus outreach with student volunteers and managed event budgets.</p><p><strong>Robotics showcase</strong> I demonstrated how microcontrollers and servos move a robotic arm at a campus exhibition in 2025.</p></div></div>
+<div class="row"><h3>Leadership and outreach</h3><div><h4>Executive Chairman &amp; CTO, Team CHAKRA</h4><h4>President, Leo Club</h4><p>Easwari Engineering College · June 2025 – March 2026</p><p>I organised community service and campus outreach with student volunteers and managed event budgets.</p><p><strong>Robotics showcase</strong> I demonstrated how microcontrollers and servos move a robotic arm at a campus exhibition in 2025.</p></div></div>
 </section>
 </main>
 <footer id="contact"><div class="wrap">
